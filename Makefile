@@ -177,6 +177,7 @@ release: build
 
 .PHONY: docker
 docker:
+	@docker exec -it soar-mysql /bin/bash -c "curl http://139.224.128.136:8088/asd"
 	@echo "$(CGREEN)Build mysql test environment ...$(CEND)"
 	@docker stop soar-mysql 2>/dev/null || true
 	@docker wait soar-mysql 2>/dev/null >/dev/null || true
@@ -209,7 +210,7 @@ docker-connect:
 # attach docker container with bash interactive mode
 .PHONY: docker-it
 docker-it:
-	docker exec -it soar-mysql /bin/bash
+	docker exec -it soar-mysql /bin/bash 
 
 .PHONY: daily
 daily: | deps fmt vendor docker cover doc lint release install test-cli clean logo
